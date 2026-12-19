@@ -7,6 +7,30 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.11.0] - 2026-12-18
+
+### Added
+
+- Add Starlight `Icon` and `LinkButton` shims with bundled SVGs, accessible labels, and the same link handling as other preview components.
+- Expose parsed-module bindings and component-name classification through `mdx-forge/diagnostics/analyze` so editors can reuse an existing parse.
+
+### Fixed
+
+- Restore imported CSS when a failed parent retries through cached modules. Preserve nested stylesheet order without moving unrelated styles.
+- Wait for framework preloads to finish, including when returning to generic components after a failed load.
+- Avoid name collisions between authored and generated imports. Make injected imports visible to custom remark plugins while preserving source positions.
+- Report MDX parse errors against the original document, including frontmatter, and avoid duplicate diagnostics for reference links.
+- Export generic `Details` as an alias of `Collapsible` and align render-plugin aliases with the component registry.
+- Check screenshot limits against each theme’s rendered dimensions and capture only the measured area.
+
+### Performance
+
+- Avoid repeated full-document scans when normalizing raw HTML in the default Trusted Mode pipeline.
+
+### Changed
+
+- Refresh Shiki, React, the render plugin, and development dependencies.
+
 ## [0.10.2] - 2026-08-18
 
 ### Changed

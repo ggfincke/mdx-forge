@@ -69,7 +69,7 @@ export const SHIM_BARREL_CONFIG: readonly ShimBarrelConfig[] = [
         values: ['Callout', 'Alert', 'Admonition'],
       },
       {
-        values: ['Collapsible', 'Accordion'],
+        values: ['Collapsible', 'Details', 'Accordion'],
       },
       {
         values: ['Tabs', 'useGenericTabsContext'],
@@ -104,6 +104,8 @@ export const SHIM_BARREL_CONFIG: readonly ShimBarrelConfig[] = [
   {
     outputPath: 'generated/shim-barrels/starlight/index.ts',
     exports: [
+      { values: ['Icon'], types: ['StarlightIconProps'] },
+      { values: ['LinkButton'], types: ['LinkButtonProps'] },
       {
         values: ['Card'],
         types: ['CardProps'],
