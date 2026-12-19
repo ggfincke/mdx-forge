@@ -7,33 +7,29 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.11.0] - 2026-12-18
+
 ### Added
 
-- Expose parsed-module binding collection and component-name classification through `mdx-forge/diagnostics/analyze` for editor adapters.
+- Add Starlight `Icon` and `LinkButton` shims with bundled SVGs, accessible labels, and the same link handling as other preview components.
+- Expose parsed-module bindings and component-name classification through `mdx-forge/diagnostics/analyze` so editors can reuse an existing parse.
 
 ### Fixed
 
-- Enforce screenshot budgets against each theme's rendered dimensions before capture, and bound images to the measured CSS-pixel rectangle.
-- Recover imported CSS when a failed parent retries through cached JavaScript children, and preserve authored nested stylesheet order across cached loads without moving unrelated styles.
-- Reserve authored and generated component-import identifiers together, and expose injected imports to custom remark transforms without shifting document positions.
-- Export generic `Details` as the `Collapsible` alias and derive render-plugin provider aliases from registry metadata, including minimum-core compatibility.
-- Rebase fatal MDX body parse diagnostics to original-document coordinates while retaining frontmatter.
-- Await framework preload completion through the browser runtime API, including a return to generic after a failed framework load.
-- Convert resolved reference-link children once, preventing duplicate structured diagnostics.
+- Restore imported CSS when a failed parent retries through cached modules. Preserve nested stylesheet order without moving unrelated styles.
+- Wait for framework preloads to finish, including when returning to generic components after a failed load.
+- Avoid name collisions between authored and generated imports. Make injected imports visible to custom remark plugins while preserving source positions.
+- Report MDX parse errors against the original document, including frontmatter, and avoid duplicate diagnostics for reference links.
+- Export generic `Details` as an alias of `Collapsible` and align render-plugin aliases with the component registry.
+- Check screenshot limits against each theme’s rendered dimensions and capture only the measured area.
 
 ### Performance
 
-- Avoid repeated full-source location scans during stock Trusted HTML normalization while preserving normalized trees and source positions; Safe compilation and custom-plugin pipelines retain the original raw plugin.
-
-## [0.11.0] - Unreleased
+- Avoid repeated full-document scans when normalizing raw HTML in the default Trusted Mode pipeline.
 
 ### Changed
 
-- Refresh reviewed tooling and render-plugin dependencies and resolve transitive audit findings.
-
-### Added
-
-- Starlight `Icon` and `LinkButton` shims with pinned offline SVG assets, accessible labels, registry metadata, and shared link navigation policy.
+- Refresh Shiki, React, the render plugin, and development dependencies.
 
 ## [0.10.2] - 2026-08-18
 
