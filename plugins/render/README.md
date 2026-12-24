@@ -21,7 +21,7 @@ structured feedback:
 ```
 
 After installing, run `npm install` in the plugin directory once. Repository
-development uses Node 24.19.0 and npm 11.17.0, while the plugin retains its
+development uses Node 24.24.0 and npm 11.21.3, while the plugin retains its
 Node 22+ runtime floor. Installation fetches Chromium via Playwright's
 postinstall (~170MB download):
 

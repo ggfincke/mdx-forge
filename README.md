@@ -116,7 +116,7 @@ console.log(result.root)
 
 ## Build and Test
 
-Repository development uses Node 24.19.0 and npm 11.17.0. The published
+Repository development uses Node 24.24.0 and npm 11.21.3. The published
 package retains its Node 22+ runtime floor.
 
 ```bash

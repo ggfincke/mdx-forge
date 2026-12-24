@@ -2,7 +2,7 @@
   "name": "@mdx-forge/render-plugin",
   "private": true,
   "version": "0.2.0",
-  "packageManager": "npm@11.17.0",
+  "packageManager": "npm@11.21.3",
   "description": "MCP server that renders MDX to HTML plus optional headless Chromium screenshot. Exposes list_components & render_mdx w/ structured diagnostics (prop lint, frontmatter validation, did-you-mean suggestions).",
   "type": "module",
   "license": "MIT",
@@ -23,7 +23,6 @@
     "smoke:boundary": "node scripts/smoke-boundary.mjs"
   },
   "dependencies": {
-    "@mdx-js/mdx": "^3.1.1",
     "@mdx-js/react": "^3.1.1",
     "@modelcontextprotocol/sdk": "^1.32.3",
     "esbuild": "^0.28.2",
@@ -41,5 +40,8 @@
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
     "typescript": "^7.1.2"
+  },
+  "overrides": {
+    "inline-style-parser": "^0.2.11"
   }
 }
