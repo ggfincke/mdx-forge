@@ -94,7 +94,10 @@
     "./components/styles/starlight.css": "./dist/components/styles/starlight.css",
     "./components/styles/nextra.css": "./dist/components/styles/nextra.css",
     "./components/styles/nextjs.css": "./dist/components/styles/nextjs.css",
-    "./components/styles/tokens.css": "./dist/components/styles/tokens.css"
+    "./components/styles/tokens.css": "./dist/components/styles/tokens.css",
+    "./components/styles/looks/soft-docs.css": "./dist/components/styles/looks/soft-docs.css",
+    "./components/styles/looks/editor-native.css": "./dist/components/styles/looks/editor-native.css",
+    "./components/styles/looks/quiet-reader.css": "./dist/components/styles/looks/quiet-reader.css"
   },
   "peerDependencies": {
     "react": ">=18"

@@ -60,6 +60,7 @@ console.log(result.root)
 - `mdx-forge/components/nextjs`
 - `mdx-forge/components/registry`
 - `mdx-forge/components/styles/*.css`
+- `mdx-forge/components/styles/looks/*.css`
 
 ## Domain Summary
 
