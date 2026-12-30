@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- Add three opt-in looks for every framework's components and for compiled callouts: `soft-docs`, `editor-native`, and `quiet-reader`. Import `mdx-forge/components/styles/looks/<look>.css` and set `data-mdx-look="<look>"` on a wrapper. Nothing changes without the attribute.
+
 ## [0.11.0] - 2026-12-18
 
 ### Added

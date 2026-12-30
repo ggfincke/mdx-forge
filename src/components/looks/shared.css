@@ -1,0 +1,394 @@
+/* src/components/looks/shared.css */
+/* shared base for opt-in looks: one callout color map & neutral tints */
+
+/* repeated attribute outranks framework sheets a host may load later */
+[data-mdx-look][data-mdx-look]
+{
+  /* tints follow the text color, so a host theme only has to set color */
+  --look-line: color-mix(in srgb, currentColor 14%, transparent);
+  --look-soft: color-mix(in srgb, currentColor 5%, transparent);
+  --look-dim: color-mix(in srgb, currentColor 72%, transparent);
+  --look-link: var(--vscode-textLink-foreground, var(--mdx-link-color));
+  /* page color behind the content; hosts w/ their own page set --mdx-look-page */
+  --look-page: var(
+    --mdx-look-page,
+    var(--vscode-editor-background, var(--mdx-bg-primary))
+  );
+
+  /* ==================== Callouts ==================== */
+  &
+    :is(
+      [data-callout-type],
+      .mdx-preview-admonition,
+      .github-alert,
+      .mdx-safe-callout,
+      .mdx-preview-nextra-callout
+    )
+    {
+    --look-accent: var(--vscode-editorInfo-foreground, var(--mdx-color-note));
+    --look-callout-line: color-mix(
+      in srgb,
+      var(--look-accent) 26%,
+      transparent
+    );
+    --look-callout-title: color-mix(
+      in srgb,
+      var(--look-accent) 66%,
+      currentColor
+    );
+    margin: 1.25em 0;
+    box-shadow: none;
+    color: inherit;
+    font-size: 1em;
+  }
+
+  &
+    :is(
+      [data-callout-type='tip'],
+      [data-callout-type='hint'],
+      [data-callout-type='success'],
+      [data-callout-type='question'],
+      [data-callout-type='help'],
+      [data-callout-type='faq'],
+      .mdx-preview-admonition-tip,
+      .mdx-preview-admonition-hint,
+      .mdx-preview-admonition-success,
+      .mdx-preview-admonition-question,
+      .mdx-safe-callout-tip,
+      .mdx-safe-callout-hint,
+      .mdx-safe-callout-success,
+      .mdx-safe-callout-question,
+      .github-alert-tip,
+      .mdx-preview-nextra-callout-default
+    )
+    {
+    --look-accent: var(--vscode-charts-green, var(--mdx-color-tip));
+  }
+
+  &
+    :is(
+      [data-callout-type='warning'],
+      [data-callout-type='warn'],
+      [data-callout-type='caution'],
+      [data-callout-type='attention'],
+      .mdx-preview-admonition-warning,
+      .mdx-preview-admonition-caution,
+      .mdx-preview-admonition-attention,
+      .mdx-safe-callout-warning,
+      .mdx-safe-callout-caution,
+      .mdx-safe-callout-attention,
+      .github-alert-warning,
+      .mdx-preview-nextra-callout-warning
+    )
+    {
+    --look-accent: var(
+      --vscode-editorWarning-foreground,
+      var(--mdx-color-warning)
+    );
+  }
+
+  /* GitHub draws caution in red, unlike the other caution callouts */
+  &
+    :is(
+      [data-callout-type='danger'],
+      [data-callout-type='error'],
+      [data-callout-type='failure'],
+      [data-callout-type='fail'],
+      [data-callout-type='missing'],
+      [data-callout-type='bug'],
+      .mdx-preview-admonition-danger,
+      .mdx-preview-admonition-failure,
+      .mdx-preview-admonition-bug,
+      .mdx-safe-callout-danger,
+      .mdx-safe-callout-failure,
+      .mdx-safe-callout-bug,
+      .github-alert-caution,
+      .mdx-preview-nextra-callout-error
+    )
+    {
+    --look-accent: var(--vscode-charts-red, var(--mdx-color-danger));
+  }
+
+  &
+    :is(
+      [data-callout-type='important'],
+      .mdx-preview-admonition-important,
+      .mdx-safe-callout-important,
+      .github-alert-important,
+      .mdx-preview-nextra-callout-important
+    )
+    {
+    --look-accent: var(--vscode-charts-purple, var(--mdx-color-important));
+  }
+
+  &
+    :is(
+      [data-callout-type='quote'],
+      [data-callout-type='cite'],
+      .mdx-preview-admonition-quote,
+      .mdx-safe-callout-quote
+    )
+    {
+    --look-accent: var(--vscode-descriptionForeground, var(--mdx-color-quote));
+  }
+
+  &
+    :is(
+      [data-callout-type] > [class*='-header'],
+      .mdx-preview-admonition-header,
+      .mdx-safe-callout-header,
+      .github-alert-title
+    )
+    {
+    display: flex;
+    align-items: center;
+    gap: 0.55em;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--look-callout-title);
+    font-size: 1em;
+    font-weight: 600;
+    letter-spacing: 0;
+    line-height: 1.4;
+    text-transform: none;
+  }
+
+  & [data-callout-type] > [class*='-header'] > [class*='-title']
+  {
+    font-size: inherit;
+  }
+
+  &
+    :is(
+      [data-callout-type] > [class*='-header'] > [class*='-icon'],
+      .mdx-preview-admonition-icon,
+      .mdx-safe-callout-icon,
+      .github-alert-title > svg,
+      .mdx-preview-nextra-callout-icon
+    )
+    {
+    flex: none;
+    color: inherit;
+  }
+
+  & .mdx-preview-nextra-callout > .mdx-preview-nextra-callout-icon
+  {
+    color: var(--look-callout-title);
+  }
+
+  &
+    :is(
+      [data-callout-type] > [class*='-header'],
+      .mdx-preview-admonition-header,
+      .mdx-safe-callout-header,
+      .github-alert-title
+    )
+    svg
+    {
+    width: 1.15em;
+    height: 1.15em;
+  }
+
+  /* body text lines up w/ the title, past the icon */
+  &
+    :is(
+      [data-callout-type] > [class*='-content'],
+      .mdx-preview-admonition-content,
+      .mdx-safe-callout-content,
+      .github-alert-content
+    )
+    {
+    padding: 3px 0 0 1.7em;
+    font-size: 1em;
+
+    & > :first-child
+    {
+      margin-top: 0;
+    }
+
+    & > :last-child
+    {
+      margin-bottom: 0;
+    }
+  }
+
+  /* ==================== Tabs & code groups ==================== */
+  &
+    :is(
+      [data-component='tabs'],
+      .mdx-preview-nextra-tabs,
+      .mdx-preview-generic-code-group
+    )
+    {
+    border-color: var(--look-line);
+    box-shadow: none;
+
+    & [role='tablist']
+    {
+      border-color: var(--look-line);
+    }
+
+    & [role='tab']
+    {
+      color: var(--look-dim);
+      font-family: inherit;
+      font-size: 0.92em;
+    }
+
+    & [role='tab']:is(:hover, [aria-selected='true'])
+    {
+      color: inherit;
+    }
+
+    & [role='tab'][aria-disabled='true']
+    {
+      color: var(--look-dim);
+      opacity: 0.6;
+    }
+
+    & > [class*='-content']
+    {
+      padding: 0;
+      background: none;
+    }
+
+    & [role='tabpanel'] > .mdx-preview-codeblock
+    {
+      margin: 0;
+    }
+  }
+
+  /* ==================== Cards ==================== */
+  &
+    :is(
+      .mdx-preview-starlight-card,
+      .mdx-preview-starlight-link-card,
+      .mdx-preview-nextra-card
+    )
+    {
+    border-color: var(--look-line);
+    background: none;
+    box-shadow: none;
+    transform: none;
+  }
+
+  & :is(a.mdx-preview-starlight-link-card, a.mdx-preview-nextra-card):hover
+  {
+    border-color: var(--look-link);
+  }
+
+  & :is(.mdx-preview-starlight-card-title, .mdx-preview-nextra-card-title)
+  {
+    color: inherit;
+    font-size: 1em;
+  }
+
+  &
+    :is(
+      .mdx-preview-starlight-card-content,
+      .mdx-preview-starlight-link-card-description,
+      .mdx-preview-nextra-card-content
+    )
+    {
+    color: var(--look-dim);
+    font-size: 0.94em;
+  }
+
+  /* ==================== Collapsibles ==================== */
+  & :is([data-component='collapsible'], .mdx-safe-collapsible)
+  {
+    margin: 0 0 10px;
+    border-color: var(--look-line);
+    box-shadow: none;
+
+    & > summary
+    {
+      background: none;
+      font-weight: 600;
+    }
+
+    & > summary:hover
+    {
+      background: var(--look-soft);
+    }
+
+    & > [class*='-content']
+    {
+      border-color: var(--look-line);
+    }
+  }
+
+  /* ==================== Framed blocks ==================== */
+  &
+    :is(
+      .docusaurus-codeblock,
+      .mdx-preview-starlight-code,
+      .mdx-preview-starlight-file-tree,
+      .mdx-preview-generic-tab-item,
+      .mdx-safe-tabs,
+      .mdx-safe-tab-panel,
+      .mdx-safe-code-group
+    )
+    {
+    border-color: var(--look-line);
+  }
+
+  /* terminal frames stay dark in every look */
+  &
+    :is(
+      .docusaurus-codeblock,
+      .mdx-preview-starlight-code:not(.mdx-preview-starlight-code-terminal)
+    )
+    {
+    background: var(--look-soft);
+
+    & > [class*='-header']
+    {
+      border-color: var(--look-line);
+      background: none;
+      color: var(--look-dim);
+    }
+
+    & pre
+    {
+      border: 0;
+      background: none;
+    }
+  }
+
+  &
+    :is(
+      .mdx-safe-tabs-notice,
+      .mdx-safe-tab-panel-header,
+      .mdx-safe-code-group-notice
+    )
+    {
+    border-color: var(--look-line);
+    background: var(--look-soft);
+    color: var(--look-dim);
+  }
+}
+
+/* tints are too faint for high contrast, so draw full borders */
+:is(.vscode-high-contrast, .vscode-high-contrast-light)
+  [data-mdx-look][data-mdx-look]
+  {
+  --look-line: var(--vscode-contrastBorder, currentColor);
+  --look-soft: transparent;
+  --look-dim: currentColor;
+
+  &
+    :is(
+      [data-callout-type],
+      .mdx-preview-admonition,
+      .github-alert,
+      .mdx-safe-callout,
+      .mdx-preview-nextra-callout
+    )
+    {
+    --look-callout-line: var(--look-accent);
+    --look-callout-title: currentColor;
+  }
+}

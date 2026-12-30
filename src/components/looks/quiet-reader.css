@@ -1,0 +1,134 @@
+/* src/components/looks/quiet-reader.css */
+/* quiet reader look: no boxes, just type, space & thin rules */
+
+[data-mdx-look][data-mdx-look='quiet-reader']
+{
+  --look-rule: color-mix(in srgb, currentColor 22%, transparent);
+
+  &
+    :is(
+      [data-callout-type],
+      .mdx-preview-admonition,
+      .github-alert,
+      .mdx-safe-callout,
+      .mdx-preview-nextra-callout
+    )
+    {
+    margin: 1.8em 0;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: none;
+  }
+
+  &
+    :is(
+      [data-component='tabs'],
+      .mdx-preview-nextra-tabs,
+      .mdx-preview-generic-code-group
+    )
+    {
+    border: 0;
+    border-radius: 0;
+
+    & [role='tablist']
+    {
+      gap: 22px;
+      border-bottom: 1px solid var(--look-line);
+      background: none;
+    }
+
+    & [role='tab']
+    {
+      margin: 0;
+      padding: 6px 0;
+      border: 0;
+      border-bottom: 2px solid transparent;
+      background: none;
+    }
+
+    & [role='tab'][aria-selected='true']
+    {
+      border-bottom-color: currentColor;
+      font-weight: 600;
+    }
+
+    & [role='tabpanel']
+    {
+      padding: 14px 0 0;
+    }
+  }
+
+  & :is(.mdx-preview-starlight-card-grid, .mdx-preview-nextra-cards)
+  {
+    gap: 26px;
+    margin: 1.4em 0;
+  }
+
+  &
+    :is(
+      .mdx-preview-starlight-card,
+      .mdx-preview-starlight-link-card,
+      .mdx-preview-nextra-card
+    )
+    {
+    padding: 14px 0 0;
+    border: 0;
+    border-top: 1px solid var(--look-rule);
+    border-radius: 0;
+  }
+
+  & .mdx-preview-starlight-card-header
+  {
+    margin-bottom: 2px;
+  }
+
+  & .mdx-preview-starlight-card-icon
+  {
+    display: none;
+  }
+
+  & :is(.mdx-preview-starlight-card-title, .mdx-preview-nextra-card-title)
+  {
+    font-weight: 700;
+  }
+
+  & :is([data-component='collapsible'], .mdx-safe-collapsible)
+  {
+    margin: 0;
+    border: 0;
+    border-bottom: 1px solid var(--look-line);
+    border-radius: 0;
+
+    & > summary
+    {
+      padding: 13px 0;
+    }
+
+    & > summary:hover
+    {
+      background: none;
+    }
+
+    & > [class*='-content']
+    {
+      padding: 0 0 14px 1.55em;
+      border: 0;
+      color: var(--look-dim);
+    }
+  }
+
+  &
+    :is(
+      .docusaurus-codeblock,
+      .mdx-preview-starlight-code,
+      .mdx-preview-starlight-file-tree,
+      .mdx-preview-generic-tab-item,
+      .mdx-safe-tabs,
+      .mdx-safe-tab-panel,
+      .mdx-safe-code-group
+    )
+    {
+    border-radius: 6px;
+  }
+}

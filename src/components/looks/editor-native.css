@@ -1,0 +1,133 @@
+/* src/components/looks/editor-native.css */
+/* editor native look: flat panels & tabs that match VS Code's own chrome */
+
+[data-mdx-look][data-mdx-look='editor-native']
+{
+  &
+    :is(
+      [data-callout-type],
+      .mdx-preview-admonition,
+      .github-alert,
+      .mdx-safe-callout,
+      .mdx-preview-nextra-callout
+    )
+    {
+    padding: 10px 12px;
+    border: 1px solid var(--look-line);
+    border-radius: 4px;
+    background: var(--look-soft);
+  }
+
+  /* only the icon carries the type color */
+  &
+    :is(
+      [data-callout-type] > [class*='-header'],
+      .mdx-preview-admonition-header,
+      .mdx-safe-callout-header,
+      .github-alert-title
+    )
+    {
+    color: inherit;
+
+    & svg
+    {
+      color: var(--look-accent);
+    }
+  }
+
+  &
+    :is(
+      [data-component='tabs'],
+      .mdx-preview-nextra-tabs,
+      .mdx-preview-generic-code-group
+    )
+    {
+    border-width: 1px;
+    border-style: solid;
+    border-radius: 4px;
+
+    & [role='tablist']
+    {
+      flex-wrap: nowrap;
+      border-bottom: 1px solid var(--look-line);
+      background: var(--look-soft);
+    }
+
+    & [role='tab']
+    {
+      margin: 0;
+      padding: 7px 14px;
+      border: 0;
+      border-top: 1px solid transparent;
+      border-right: 1px solid var(--look-line);
+      background: none;
+      font-weight: 400;
+    }
+
+    /* cover the strip's bottom line so the tab joins its panel */
+    & [role='tab'][aria-selected='true']
+    {
+      margin-bottom: -1px;
+      border-top-color: var(--vscode-tab-activeBorderTop, var(--look-link));
+      background: var(--look-page);
+    }
+
+    & [role='tabpanel']
+    {
+      padding: 10px;
+    }
+  }
+
+  &
+    :is(
+      .mdx-preview-starlight-card,
+      .mdx-preview-starlight-link-card,
+      .mdx-preview-nextra-card
+    )
+    {
+    padding: 12px 14px;
+    border-radius: 4px;
+    background: var(--look-soft);
+  }
+
+  & .mdx-preview-starlight-card-header
+  {
+    margin-bottom: 4px;
+  }
+
+  & .mdx-preview-starlight-card-icon
+  {
+    font-size: 1em;
+  }
+
+  & :is([data-component='collapsible'], .mdx-safe-collapsible)
+  {
+    margin-bottom: 8px;
+    border-radius: 4px;
+
+    & > summary
+    {
+      padding: 7px 10px;
+      background: var(--look-soft);
+    }
+
+    & > [class*='-content']
+    {
+      padding: 10px 14px 10px 34px;
+    }
+  }
+
+  &
+    :is(
+      .docusaurus-codeblock,
+      .mdx-preview-starlight-code,
+      .mdx-preview-starlight-file-tree,
+      .mdx-preview-generic-tab-item,
+      .mdx-safe-tabs,
+      .mdx-safe-tab-panel,
+      .mdx-safe-code-group
+    )
+    {
+    border-radius: 4px;
+  }
+}

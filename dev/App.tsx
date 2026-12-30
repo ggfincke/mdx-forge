@@ -2,6 +2,7 @@
 // dev showcase shell: sidebar nav, theme toggle, content area
 
 import { useState } from 'react'
+import { LookToggle, type Look } from './components/LookToggle'
 import { ThemeToggle } from './components/ThemeToggle'
 import { GenericPage } from './pages/GenericPage'
 import { DocusaurusPage } from './pages/DocusaurusPage'
@@ -32,12 +33,14 @@ const PAGE_COMPONENTS: Record<PageId, React.FC> = {
 export function App()
 {
   const [activePage, setActivePage] = useState<PageId>('generic')
+  const [look, setLook] = useState<Look>()
   const ActiveComponent = PAGE_COMPONENTS[activePage]
 
   return (
     <div className="dev-app">
       <header className="dev-header">
         <h1>mdx-forge Showcase</h1>
+        <LookToggle look={look} onChange={setLook} />
         <ThemeToggle />
       </header>
       <div className="dev-layout">
@@ -54,7 +57,7 @@ export function App()
             </button>
           ))}
         </nav>
-        <main className="dev-content">
+        <main className="dev-content" data-mdx-look={look}>
           <ActiveComponent />
         </main>
       </div>
