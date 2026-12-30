@@ -164,17 +164,22 @@
     :is(
       [data-callout-type] > [class*='-header'] > [class*='-icon'],
       .mdx-preview-admonition-icon,
-      .mdx-safe-callout-icon,
-      .github-alert-title > svg,
-      .mdx-preview-nextra-callout-icon
+      .mdx-safe-callout-icon
     )
     {
+    display: inline-flex;
     flex: none;
     color: inherit;
   }
 
+  & .github-alert-title > svg
+  {
+    flex: none;
+  }
+
   & .mdx-preview-nextra-callout > .mdx-preview-nextra-callout-icon
   {
+    flex: none;
     color: var(--look-callout-title);
   }
 
@@ -349,6 +354,11 @@
       border-color: var(--look-line);
       background: none;
       color: var(--look-dim);
+    }
+
+    & > [class*='-header'] > [class*='-title']
+    {
+      color: inherit;
     }
 
     & pre

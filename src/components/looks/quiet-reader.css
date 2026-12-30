@@ -1,7 +1,8 @@
 /* src/components/looks/quiet-reader.css */
 /* quiet reader look: no boxes, just type, space & thin rules */
 
-[data-mdx-look][data-mdx-look='quiet-reader']
+/* one attribute above the shared base, so loading several looks is safe */
+[data-mdx-look][data-mdx-look][data-mdx-look='quiet-reader']
 {
   --look-rule: color-mix(in srgb, currentColor 22%, transparent);
 
@@ -33,7 +34,7 @@
 
     & [role='tablist']
     {
-      gap: 22px;
+      gap: 14px;
       border-bottom: 1px solid var(--look-line);
       background: none;
     }
@@ -41,7 +42,7 @@
     & [role='tab']
     {
       margin: 0;
-      padding: 6px 0;
+      padding: 6px 4px;
       border: 0;
       border-bottom: 2px solid transparent;
       background: none;
@@ -50,6 +51,7 @@
     & [role='tab'][aria-selected='true']
     {
       border-bottom-color: currentColor;
+      background: none;
       font-weight: 600;
     }
 
@@ -116,6 +118,20 @@
       border: 0;
       color: var(--look-dim);
     }
+
+    /* dim once; the tint follows the text color & would fade at each level */
+    &
+      :is([data-component='collapsible'], .mdx-safe-collapsible)
+      > [class*='-content']
+      {
+      color: inherit;
+    }
+
+    /* keep prose that follows off the closing rule */
+    & + :is(p, ul, ol)
+    {
+      margin-top: 1.15em;
+    }
   }
 
   &
@@ -131,4 +147,10 @@
     {
     border-radius: 6px;
   }
+}
+
+:is(.vscode-high-contrast, .vscode-high-contrast-light)
+  [data-mdx-look][data-mdx-look][data-mdx-look='quiet-reader']
+  {
+  --look-rule: var(--vscode-contrastBorder, currentColor);
 }

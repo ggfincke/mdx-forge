@@ -1,7 +1,8 @@
 /* src/components/looks/soft-docs.css */
 /* soft docs look: tinted callouts, pill tabs & rounded panels */
 
-[data-mdx-look][data-mdx-look='soft-docs']
+/* one attribute above the shared base, so loading several looks is safe */
+[data-mdx-look][data-mdx-look][data-mdx-look='soft-docs']
 {
   &
     :is(
@@ -114,6 +115,14 @@
       border: 0;
       color: var(--look-dim);
     }
+
+    /* dim once; the tint follows the text color & would fade at each level */
+    &
+      :is([data-component='collapsible'], .mdx-safe-collapsible)
+      > [class*='-content']
+      {
+      color: inherit;
+    }
   }
 
   &
@@ -132,11 +141,11 @@
 }
 
 .vscode-high-contrast
-  [data-mdx-look][data-mdx-look='soft-docs']
-  [role='tab'][aria-selected='true'],
+  [data-mdx-look][data-mdx-look][data-mdx-look='soft-docs']
+  [role='tab'][aria-selected='true']:not(:focus-visible),
 .vscode-high-contrast-light
-  [data-mdx-look][data-mdx-look='soft-docs']
-  [role='tab'][aria-selected='true']
+  [data-mdx-look][data-mdx-look][data-mdx-look='soft-docs']
+  [role='tab'][aria-selected='true']:not(:focus-visible)
   {
   outline: 1px solid var(--vscode-contrastActiveBorder, currentColor);
   outline-offset: -1px;
