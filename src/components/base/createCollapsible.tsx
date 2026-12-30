@@ -109,9 +109,14 @@ export function createCollapsible(
     // native toggle handler (Docusaurus pattern)
     const handleNativeToggle: NonNullable<DetailsProps['onToggle']> = (e) =>
     {
+      // nested toggle events are replayed on ancestors by React, unlike native toggle
+      if (e.target !== e.currentTarget)
+      {
+        return
+      }
       if (useNativeToggle)
       {
-        setIsOpen((e.target as HTMLDetailsElement).open)
+        setIsOpen(e.currentTarget.open)
       }
       onToggle?.(e)
     }
