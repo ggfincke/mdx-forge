@@ -272,6 +272,7 @@ function remarkStripMdx(options: RemarkStripMdxOptions = {})
         const htmlNode: RootContent = {
           type: 'html',
           value: `<span class="${EXPRESSION_PLACEHOLDER}" title="JavaScript expression (requires Trusted Mode)">{...}</span>`,
+          position: node.position,
         } as RootContent
         ;(parent as Parent).children[index] =
           node.type === 'mdxFlowExpression'
@@ -313,6 +314,7 @@ function createFlowPlaceholder(
         {
           type: 'html',
           value: `<div class="${UNKNOWN_COMPONENT_HEADER}"><span class="${UNKNOWN_ICON}">⚠</span><code>&lt;${escapedName}&gt;</code><span class="${UNKNOWN_HINT}">${hint}</span></div>`,
+          position: node.position,
         },
         {
           type: 'unknownComponentContent' as RootContent['type'],
@@ -335,6 +337,7 @@ function createFlowPlaceholder(
       {
         type: 'html',
         value: `<div class="${UNKNOWN_COMPONENT_PLACEHOLDER} ${UNKNOWN_COMPONENT_EMPTY}"><div class="${UNKNOWN_COMPONENT_HEADER}"><span class="${UNKNOWN_ICON}">⚠</span><code>&lt;${escapedName} /&gt;</code><span class="${UNKNOWN_HINT}">${hint}</span></div></div>`,
+        position: node.position,
       },
     ],
   }
@@ -350,6 +353,7 @@ function createInlinePlaceholder(
   const placeholder = {
     type: 'html',
     value: `<span class="${JSX_PLACEHOLDER}" title="JSX component ${hint}">&lt;${escapedName} /&gt;</span>`,
+    position: node.position,
   } as RootContent
 
   if (!node.children || node.children.length === 0)

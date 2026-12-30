@@ -139,7 +139,8 @@ function resolveAdmonitionType(name: string): CalloutStyleConfig | undefined
 function createAdmonitionNode(
   config: CalloutStyleConfig,
   title: string | PhrasingContent[],
-  children: Array<BlockContent | PhrasingContent>
+  children: Array<BlockContent | PhrasingContent>,
+  position: ContainerDirective['position']
 ): RootContent
 {
   // filter out directive label from children if present
@@ -169,6 +170,7 @@ function createAdmonitionNode(
     contentType: 'admonitionContent',
     contentClassName: PREVIEW_ADMONITION_CONTENT,
     contentChildren: contentChildren as RootContent[],
+    position,
   })
 }
 
@@ -209,7 +211,8 @@ export default function remarkAdmonitions()
         const admonitionNode = createAdmonitionNode(
           admonitionType,
           title,
-          node.children as Array<BlockContent | PhrasingContent>
+          node.children as Array<BlockContent | PhrasingContent>,
+          node.position
         )
 
         // replace the directive node w/ the admonition node

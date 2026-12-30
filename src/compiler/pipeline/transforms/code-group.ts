@@ -20,7 +20,8 @@ export function transformCodeGroup(node: MdxJsxElement): RootContent
     children: [
       createTrustedModeNotice(
         SAFE_CODE_GROUP_NOTICE,
-        'Code group (tabbed view requires Trusted Mode)'
+        'Code group (tabbed view requires Trusted Mode)',
+        node.position
       ),
       createNode({
         type: 'codeGroupContent',

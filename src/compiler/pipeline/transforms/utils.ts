@@ -3,6 +3,7 @@
 
 import type { RootContent } from 'mdast'
 import type { Properties } from 'hast'
+import type { Position } from 'unist'
 import type { MdxJsxElement, NodeConfig, TransformNode } from '../../types'
 
 // extract a static string prop from an MDX JSX element
@@ -97,12 +98,14 @@ export function createNode(config: NodeConfig): TransformNode
 // create an HTML notice div for features that require Trusted Mode
 export function createTrustedModeNotice(
   className: string,
-  message: string
+  message: string,
+  position?: Position
 ): RootContent
 {
   return {
     type: 'html',
     value: `<div class="${className}">${message}</div>`,
+    position,
   } as RootContent
 }
 
@@ -141,6 +144,8 @@ export interface CalloutCardConfig
   contentType: string
   contentClassName: string
   contentChildren: RootContent[]
+  // authored range; positionless raw HTML is stamped w/ the first body line
+  position?: Position
 }
 
 // build header children for the requested header mode
@@ -152,6 +157,7 @@ function buildCardHeaderChildren(config: CalloutCardConfig): RootContent[]
       {
         type: 'html',
         value: `${config.icon}<span>${config.title}</span>`,
+        position: config.position,
       } as RootContent,
     ]
   }
@@ -160,6 +166,7 @@ function buildCardHeaderChildren(config: CalloutCardConfig): RootContent[]
     {
       type: 'html',
       value: `<span class="${config.iconClassName}">${config.icon}</span>`,
+      position: config.position,
     } as RootContent,
     ...(config.titleChildren ?? [
       { type: 'text', value: config.title } as RootContent,

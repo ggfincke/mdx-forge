@@ -130,5 +130,6 @@ function createAlertNode(
     contentType: 'githubAlertContent',
     contentClassName: GITHUB_ALERT_CONTENT,
     contentChildren: node.children as RootContent[],
+    position: node.position,
   })
 }
