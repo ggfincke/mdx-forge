@@ -15,7 +15,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
-- Keep words after a colon in prose. Text like `10:30`, `localhost:3000`, and `foo:bar` no longer loses its ending, and directives that nothing handles now show as written.
+- Keep words after a colon in prose. Text like `10:30`, `localhost:3000`, and `foo:bar` no longer loses its ending, and `:name` and `::name` directives that nothing handles now show as written.
 - Style admonitions nested inside other admonitions.
 - Give generated callout, admonition, and Safe Mode placeholder markup the source line it was written on, so scroll sync and click-to-source don't jump to the top of the file.
 - Stop a nested `Details` from opening or closing its parent.
