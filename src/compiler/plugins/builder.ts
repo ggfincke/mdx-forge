@@ -5,6 +5,7 @@ import type { Pluggable } from 'unified'
 import rehypeRawPkg from 'rehype-raw'
 import rehypeFenceMeta from '../pipeline/rehype/fence-meta'
 import rehypeRawWithSourceView from '../pipeline/rehype/raw'
+import remarkRestoreDirectives from '../pipeline/remark/restore-directives'
 import {
   sharedRemarkPlugins,
   getSharedRehypePluginsPreMath,
@@ -20,7 +21,11 @@ export function buildTrustedRemarkPlugins(
   customPlugins: LoadedPlugins
 ): Pluggable[]
 {
-  return mergePlugins(sharedRemarkPlugins, customPlugins.remarkPlugins)
+  return [
+    ...mergePlugins(sharedRemarkPlugins, customPlugins.remarkPlugins),
+    // custom plugins get first claim on directive nodes
+    remarkRestoreDirectives,
+  ]
 }
 
 // build the rehype plugin array for Trusted Mode (rehype-raw, math, shiki, custom)
@@ -61,7 +66,7 @@ export function buildTrustedPluginPipeline(
 // get shared remark plugins for Safe Mode (does not support custom plugins)
 export function getSafeRemarkPlugins(): Pluggable[]
 {
-  return [...sharedRemarkPlugins]
+  return [...sharedRemarkPlugins, remarkRestoreDirectives]
 }
 
 // get rehype plugins for Safe Mode (fence meta, rehype-raw, diagram, math & post-math)
