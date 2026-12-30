@@ -1,7 +1,7 @@
 // src/compiler/pipeline/remark/admonitions.ts
 // transform directive syntax (:::note, :::warning, etc.) to admonition HTML
 
-import { visit } from 'unist-util-visit'
+import { SKIP, visit } from 'unist-util-visit'
 import type {
   Root,
   Parent,
@@ -218,6 +218,8 @@ export default function remarkAdmonitions()
           1,
           admonitionNode as (typeof parent.children)[number]
         )
+        // the card owns a new children array; visit nested admonitions there
+        return [SKIP, index]
       }
     )
   }
