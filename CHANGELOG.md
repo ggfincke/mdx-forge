@@ -7,9 +7,22 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.12.0] - 2026-12-30
+
 ### Added
 
 - Add three opt-in looks for every framework's components and for compiled callouts: `soft-docs`, `editor-native`, and `quiet-reader`. Import `mdx-forge/components/styles/looks/<look>.css` and set `data-mdx-look="<look>"` on a wrapper. Nothing changes without the attribute.
+
+### Fixed
+
+- Keep words after a colon in prose. Text like `10:30`, `localhost:3000`, and `foo:bar` no longer loses its ending, and directives that nothing handles now show as written.
+- Style admonitions nested inside other admonitions.
+- Give generated callout, admonition, and Safe Mode placeholder markup the source line it was written on, so scroll sync and click-to-source don't jump to the top of the file.
+- Stop a nested `Details` from opening or closing its parent.
+
+### Changed
+
+- Refresh locked dependencies, including Shiki 4.7.0, which shifts some highlight colors in Elixir, Vue, Rust, C++, and shell blocks. Published ranges are unchanged, and the unused `hast-util-from-html-isomorphic` dependency is gone.
 
 ## [0.11.0] - 2026-12-18
 
