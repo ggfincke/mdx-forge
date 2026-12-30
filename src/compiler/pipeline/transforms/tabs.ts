@@ -27,7 +27,8 @@ export function transformTabs(node: MdxJsxElement): RootContent
     children: [
       createTrustedModeNotice(
         SAFE_TABS_NOTICE,
-        'Tab content (interactive tabs require Trusted Mode)'
+        'Tab content (interactive tabs require Trusted Mode)',
+        node.position
       ),
       createNode({
         type: 'tabsContent',

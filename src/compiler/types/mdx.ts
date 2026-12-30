@@ -3,6 +3,7 @@
 
 import type { RootContent, BlockContent, PhrasingContent } from 'mdast'
 import type { Properties } from 'hast'
+import type { Position } from 'unist'
 
 // MDX JSX attribute node
 export interface MdxJsxAttribute
@@ -46,6 +47,7 @@ export interface TransformNode
     hProperties: Properties & { className: string[] }
   }
   children: RootContent[]
+  position?: Position
 }
 
 // register TransformNode as a valid mdast RootContent variant

@@ -88,5 +88,6 @@ export function transformCallout(node: MdxJsxElement): RootContent
     contentType: 'calloutContent',
     contentClassName: SAFE_CALLOUT_CONTENT,
     contentChildren: node.children as RootContent[],
+    position: node.position,
   })
 }
