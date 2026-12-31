@@ -38,7 +38,7 @@ This package is versioned independently from the `mdx-forge` core — the
 plugin version, the core version, and the marketplace metadata version are
 deliberately **not** coupled.
 
-- **Declared range:** the `mdx-forge` entry in `package.json` (`^0.10.0`)
+- **Declared range:** the `mdx-forge` entry in `package.json` (`^0.12.0`)
   is the minimum-supported core line. The lockfile pins the exact minimum
   the plugin is proven against.
 - **Current core:** the repository's `check:plugin-compat` gate also

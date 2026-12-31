@@ -108,10 +108,10 @@
     }
   },
   "dependencies": {
-    "@mdx-js/mdx": "^3.1.1",
-    "@shikijs/core": "^4.6.1",
-    "@shikijs/engine-javascript": "^4.6.1",
-    "@shikijs/langs": "^4.6.1",
+    "@mdx-js/mdx": "^3.2.0",
+    "@shikijs/core": "^4.8.3",
+    "@shikijs/engine-javascript": "^4.8.3",
+    "@shikijs/langs": "^4.8.3",
     "gray-matter": "^4.0.3",
     "rehype-autolink-headings": "^7.1.0",
     "rehype-katex": "^7.0.1",
@@ -121,10 +121,10 @@
     "remark-directive": "^4.0.0",
     "remark-gfm": "^4.0.1",
     "remark-math": "^6.0.0",
-    "remark-mdx": "^3.1.1",
+    "remark-mdx": "^3.2.0",
     "remark-parse": "^11.0.0",
     "remark-rehype": "^11.1.2",
-    "unified": "^11.0.5",
+    "unified": "^11.0.6",
     "unist-util-visit": "^5.2.0"
   },
   "devDependencies": {
@@ -134,26 +134,27 @@
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
     "@typescript/native": "npm:typescript@^7.1.2",
-    "@vitejs/plugin-react": "^6.3.1",
+    "@vitejs/plugin-react": "^6.4.0",
     "esbuild": "^0.28.2",
     "eslint": "^10.17.0",
-    "eslint-config-prettier": "^10.2.0",
-    "globals": "^17.15.0",
+    "eslint-config-prettier": "^10.3.0",
+    "globals": "^17.15.1",
     "husky": "^9.1.7",
     "jsdom": "^31.3.0",
-    "lint-staged": "^17.7.0",
+    "lint-staged": "^17.7.1",
     "playwright": "^1.66.1",
     "prettier": "^3.10.3",
     "prettier-plugin-brace-style": "^0.10.4",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "typescript": "npm:@typescript/typescript6@~6.0.2",
-    "typescript-eslint": "^8.76.0",
-    "vite": "^8.4.4",
+    "typescript-eslint": "^8.79.0",
+    "vite": "^8.4.6",
     "vitest": "^5.1.2"
   },
   "overrides": {
-    "inline-style-parser": "^0.2.11"
+    "inline-style-parser": "^0.2.11",
+    "katex": "^0.19.6"
   },
   "scripts": {
     "clean": "node -e \"require('fs').rmSync('dist',{recursive:true,force:true})\"",
