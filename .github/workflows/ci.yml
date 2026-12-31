@@ -45,13 +45,19 @@ jobs:
       - run: npm run check:plugin-compat
 
   consumer-matrix:
+    # the main ruleset requires the plain name, so only newer Nodes get a suffix
+    name: ${{ matrix.node == '22.24.0' && 'consumer-matrix' || format('consumer-matrix (node {0})', matrix.node) }}
+    strategy:
+      fail-fast: false
+      matrix:
+        node: ['22.24.0', '26']
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
         with:
-          node-version: '22.24.0'
+          node-version: ${{ matrix.node }}
           cache: 'npm'
       - run: npm install --global npm@11.21.3
       - run: npm ci
