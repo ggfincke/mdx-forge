@@ -20,14 +20,15 @@ structured feedback:
 /plugin install mdx-forge-render@mdx-forge
 ```
 
-After installing, run `npm install` in the plugin directory once. Repository
-development uses Node 24.24.0 and npm 11.21.3, while the plugin retains its
-Node 22+ runtime floor. Installation fetches Chromium via Playwright's
-postinstall (~170MB download):
+After installing, build the plugin once in its install directory, which is the
+`installPath` shown by `claude plugin list --json`. Repository development uses
+Node 24.24.0 and npm 11.21.3, while the plugin retains its Node 22+ runtime
+floor. Screenshots and Trusted Mode need Playwright's Chromium:
 
 ```bash
-cd "$(claude plugin path mdx-forge-render)"
+cd <installPath>
 npm install
+npx playwright install chromium
 npm run build
 ```
 

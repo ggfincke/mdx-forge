@@ -33,10 +33,12 @@ tests/
 ├── compiler/             # Safe and trusted compilation
 ├── components/           # Registry queries, generic components, framework shims
 ├── cross-repo/           # Cross-project metadata and utility parity
+├── diagnostics/          # Analyzer, prop validation, unknown components
 ├── internal/             # Narrow internal contracts kept under test intentionally
-├── browser-exports.test.ts
+├── security/             # Frontmatter bounds and evaluation guards
 ├── compiler-exports.test.ts
 ├── components-registry-exports.test.ts
+├── diagnostics-exports.test.ts
 ├── esm-specifier-script.test.ts
 └── fixtures.ts
 ```

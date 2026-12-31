@@ -101,6 +101,9 @@ console.log(result.root)
 - generic built-ins such as `Callout`, `Tabs`, `TabItem`, `CodeGroup`, and `Collapsible`
 - framework shims for Docusaurus, Starlight, Nextra, and Next.js
 - registry metadata used by codegen and host alias resolution
+- opt-in looks (`soft-docs`, `editor-native`, `quiet-reader`): import
+  `mdx-forge/components/styles/looks/<look>.css` and set
+  `data-mdx-look="<look>"` on a wrapper
 
 ## Security Notes
 
