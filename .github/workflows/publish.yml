@@ -5,61 +5,89 @@ on:
     tags:
       - 'v*'
 
+permissions:
+  contents: read
+
 jobs:
-  publish:
+  verify:
+    uses: ./.github/workflows/ci.yml
+
+  prepare:
     runs-on: ubuntu-latest
-    permissions:
-      contents: write
-      id-token: write
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
       - uses: actions/setup-node@v7
         with:
           node-version: '24.24.0'
           cache: 'npm'
-          registry-url: 'https://registry.npmjs.org'
-      - name: Get version from tag
-        id: version
-        run: echo "VERSION=${GITHUB_REF_NAME#v}" >> "$GITHUB_OUTPUT"
       - name: Check publish version
-        env:
-          VERSION: ${{ steps.version.outputs.VERSION }}
         run: node scripts/check-publish-version.mjs
-      - run: npm ci
-      - run: npm run lint
-      - run: npm run format:check
-      - run: npm run typecheck
-      - run: npm run typecheck:dev
-      - run: npx playwright install --with-deps chromium
-      - run: npm run build
-      - run: npm run check:esm-specifiers
-      - run: npm ci
-        working-directory: plugins/render
-      - run: npm test
-      - run: npm run check:plugin-compat
-      - run: npm run check:consumers -- --skip-plugin-compat
-      - run: npm pack --dry-run
-      - run: node scripts/check-changelog.mjs
-
+      - name: Check the tag is on main
+        run: git merge-base --is-ancestor HEAD origin/main
       - name: Extract release notes from changelog
         run: |
-          VERSION="${{ steps.version.outputs.VERSION }}"
-          awk "/^## \\[$VERSION\\]/{found=1; next} /^## \\[/{if(found) exit} found{print}" CHANGELOG.md > release-notes.md
-          if ! grep -q '[^[:space:]]' release-notes.md; then
+          mkdir release
+          VERSION="${GITHUB_REF_NAME#v}"
+          awk -v heading="## [$VERSION]" 'index($0, heading) == 1 { found = 1; next } /^## \[/ { if (found) exit } found' CHANGELOG.md > release/notes.md
+          if ! grep -q '[^[:space:]]' release/notes.md; then
             echo "No changelog notes found for v$VERSION" >&2
             exit 1
           fi
-          echo "" >> release-notes.md
-          echo "**Full Changelog**: https://github.com/ggfincke/mdx-forge/commits/v$VERSION" >> release-notes.md
-
-      - run: npm publish --access=public
-
-      - name: Create GitHub Release
-        uses: softprops/action-gh-release@v3
+          printf '\n**Full Changelog**: https://github.com/%s/blob/%s/CHANGELOG.md\n' "$GITHUB_REPOSITORY" "$GITHUB_REF_NAME" >> release/notes.md
+      - run: npm ci
+      - run: npm run build
+      - run: npm run check:esm-specifiers
+      - run: npm pack --pack-destination release
+      - uses: actions/upload-artifact@v7
         with:
-          name: v${{ steps.version.outputs.VERSION }}
-          body_path: release-notes.md
-          draft: false
-          prerelease: ${{ contains(github.ref, '-alpha') || contains(github.ref, '-beta') || contains(github.ref, '-rc') }}
+          name: release
+          path: release/
+          if-no-files-found: error
+
+  # npm trusts this workflow file, so publishing has to stay in it
+  publish:
+    needs: [verify, prepare]
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      id-token: write
+    steps:
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '24.24.0'
+          registry-url: 'https://registry.npmjs.org'
+      - uses: actions/download-artifact@v8
+        with:
+          name: release
+      - run: npm publish "./mdx-forge-${GITHUB_REF_NAME#v}.tgz" --access=public
+
+  # separate, so a failure here can be rerun after npm has the version
+  release:
+    needs: publish
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          name: release
+      - name: Wait for npm to serve the version
+        run: |
+          VERSION="${GITHUB_REF_NAME#v}"
+          for _ in $(seq 40); do
+            if [ "$(npm view "mdx-forge@$VERSION" version 2>/dev/null)" = "$VERSION" ]; then
+              exit 0
+            fi
+            sleep 30
+          done
+          echo "npm is not serving mdx-forge@$VERSION after 20 minutes" >&2
+          exit 1
+      - name: Create GitHub Release
+        run: gh release create "$GITHUB_REF_NAME" --verify-tag --title "$GITHUB_REF_NAME" --notes-file notes.md
         env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}

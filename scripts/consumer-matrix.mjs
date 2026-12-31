@@ -247,11 +247,12 @@ function runNodeNextLeg(
   tarballPath,
   jsSubpaths,
   compilerMajor,
+  reactMajor,
   runRuntimeProbes
 )
 {
   console.log(
-    `\n=== consumer leg: NodeNext strict typecheck (TypeScript ${compilerMajor}) ===`
+    `\n=== consumer leg: NodeNext strict typecheck (TypeScript ${compilerMajor}, React ${reactMajor}) ===`
   )
   const consumer = path.join(workDir, `consumer-nodenext-ts${compilerMajor}`)
   fs.mkdirSync(consumer, { recursive: true })
@@ -274,11 +275,11 @@ function runNodeNextLeg(
       '--no-audit',
       '--no-fund',
       tarballPath,
-      'react@^19',
-      'react-dom@^19',
+      `react@^${reactMajor}`,
+      `react-dom@^${reactMajor}`,
       `typescript@^${compilerMajor}`,
-      '@types/react@^19',
-      '@types/react-dom@^19',
+      `@types/react@^${reactMajor}`,
+      `@types/react-dom@^${reactMajor}`,
       '@types/node@^22.20.1',
     ],
     consumer
@@ -491,8 +492,9 @@ try
   )
 
   const tarballPath = packRoot(workDir)
-  const nodenextConsumer = runNodeNextLeg(workDir, tarballPath, js, 6, true)
-  runNodeNextLeg(workDir, tarballPath, js, 7, false)
+  const nodenextConsumer = runNodeNextLeg(workDir, tarballPath, js, 6, 19, true)
+  // react 18 is the oldest version the peer range allows
+  runNodeNextLeg(workDir, tarballPath, js, 7, 18, false)
   await runCssLeg(workDir, tarballPath, css)
   runExamplesLeg(nodenextConsumer)
   runDevAppLeg(nodenextConsumer)

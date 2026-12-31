@@ -38,56 +38,56 @@
   ],
   "exports": {
     "./compiler": {
-      "import": "./dist/esm/compiler/index.js",
-      "types": "./dist/types/compiler/index.d.ts"
+      "types": "./dist/types/compiler/index.d.ts",
+      "import": "./dist/esm/compiler/index.js"
     },
     "./compiler/plugins": {
-      "import": "./dist/esm/compiler/plugins/index.js",
-      "types": "./dist/types/compiler/plugins/index.d.ts"
+      "types": "./dist/types/compiler/plugins/index.d.ts",
+      "import": "./dist/esm/compiler/plugins/index.js"
     },
     "./diagnostics": {
-      "import": "./dist/esm/diagnostics/index.js",
-      "types": "./dist/types/diagnostics/index.d.ts"
+      "types": "./dist/types/diagnostics/index.d.ts",
+      "import": "./dist/esm/diagnostics/index.js"
     },
     "./diagnostics/analyze": {
-      "import": "./dist/esm/diagnostics/analyze/index.js",
-      "types": "./dist/types/diagnostics/analyze/index.d.ts"
+      "types": "./dist/types/diagnostics/analyze/index.d.ts",
+      "import": "./dist/esm/diagnostics/analyze/index.js"
     },
     "./browser": {
-      "import": "./dist/esm/browser/index.js",
-      "types": "./dist/types/browser/index.d.ts"
+      "types": "./dist/types/browser/index.d.ts",
+      "import": "./dist/esm/browser/index.js"
     },
     "./browser/registry": {
-      "import": "./dist/esm/browser/registry/index.js",
-      "types": "./dist/types/browser/registry/index.d.ts"
+      "types": "./dist/types/browser/registry/index.d.ts",
+      "import": "./dist/esm/browser/registry/index.js"
     },
     "./components": {
-      "import": "./dist/esm/components/index.js",
-      "types": "./dist/types/components/index.d.ts"
+      "types": "./dist/types/components/index.d.ts",
+      "import": "./dist/esm/components/index.js"
     },
     "./components/generic": {
-      "import": "./dist/esm/components/generic/index.js",
-      "types": "./dist/types/components/generic/index.d.ts"
+      "types": "./dist/types/components/generic/index.d.ts",
+      "import": "./dist/esm/components/generic/index.js"
     },
     "./components/docusaurus": {
-      "import": "./dist/esm/components/docusaurus/index.js",
-      "types": "./dist/types/components/docusaurus/index.d.ts"
+      "types": "./dist/types/components/docusaurus/index.d.ts",
+      "import": "./dist/esm/components/docusaurus/index.js"
     },
     "./components/starlight": {
-      "import": "./dist/esm/components/starlight/index.js",
-      "types": "./dist/types/components/starlight/index.d.ts"
+      "types": "./dist/types/components/starlight/index.d.ts",
+      "import": "./dist/esm/components/starlight/index.js"
     },
     "./components/nextra": {
-      "import": "./dist/esm/components/nextra/index.js",
-      "types": "./dist/types/components/nextra/index.d.ts"
+      "types": "./dist/types/components/nextra/index.d.ts",
+      "import": "./dist/esm/components/nextra/index.js"
     },
     "./components/nextjs": {
-      "import": "./dist/esm/components/nextjs/index.js",
-      "types": "./dist/types/components/nextjs/index.d.ts"
+      "types": "./dist/types/components/nextjs/index.d.ts",
+      "import": "./dist/esm/components/nextjs/index.js"
     },
     "./components/registry": {
-      "import": "./dist/esm/components/registry/index.js",
-      "types": "./dist/types/components/registry/index.d.ts"
+      "types": "./dist/types/components/registry/index.d.ts",
+      "import": "./dist/esm/components/registry/index.js"
     },
     "./components/styles/generic.css": "./dist/components/styles/generic.css",
     "./components/styles/docusaurus.css": "./dist/components/styles/docusaurus.css",

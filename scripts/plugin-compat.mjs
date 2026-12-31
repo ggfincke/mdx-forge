@@ -29,7 +29,7 @@ function run(command, commandArgs, cwd, env = {})
   })
 }
 
-// bounded smoke set: diagnostics, safe/trusted rendering & diagram fences
+// bounded smoke set: diagnostics, safe/trusted rendering, isolation & diagrams
 // currentCore additionally asserts the unified diagnostics engine behaviors
 function runBoundedSmokes(pluginCopy, currentCore)
 {
@@ -41,6 +41,8 @@ function runBoundedSmokes(pluginCopy, currentCore)
   )
   run('node', ['scripts/smoke.mjs'], pluginCopy)
   run('node', ['scripts/smoke-trusted.mjs'], pluginCopy)
+  run('node', ['scripts/smoke-trusted-errors.mjs'], pluginCopy)
+  run('node', ['scripts/smoke-boundary.mjs'], pluginCopy)
   run(
     'node',
     ['scripts/smoke-diagrams.mjs'],
